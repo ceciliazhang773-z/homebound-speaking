@@ -362,7 +362,7 @@ const server = http.createServer((request, response) => {
   });
 });
 
-server.listen(PORT, "127.0.0.0", () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`Homebound 已启动：http://localhost:${PORT}`);
   console.log(`DeepSeek: ${MODEL} (${API_KEY ? "已配置" : "尚未配置 API 密钥"})`);
 });

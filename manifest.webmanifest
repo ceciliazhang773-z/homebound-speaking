@@ -1,0 +1,20 @@
+{
+  "name": "Homebound · 寄宿家庭英语口语",
+  "short_name": "Homebound",
+  "description": "在寄宿家庭的日常场景里，沉浸式练习英语口语。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101210",
+  "theme_color": "#111312",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111312">
+    <meta name="description" content="在寄宿家庭的日常场景里，沉浸式练习英语口语。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Homebound · 寄宿家庭英语口语</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Homebound 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 15.1 16 5l12 10.1v12H4z"/><path d="M12.1 27.1v-8h7.8v8M4 15.1 16 5l12 10.1"/></svg>
+          </span>
+          <span class="brand-copy"><strong>homebound</strong><small>ENGLISH, AT HOME</small></span>
+        </a>
+        <div class="topbar-right">
+          <span class="day-label" id="dayLabel">TODAY AT HOME</span>
+          <button class="icon-button" id="soundToggle" type="button" aria-label="关闭语音" title="语音开关">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="experience" aria-label="英语口语练习场景">
+        <div class="scene-frame scene-breakfast" id="sceneFrame">
+          <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
+          <div class="scene-shade" aria-hidden="true"></div>
+          <div class="scene-top">
+            <div class="scene-location">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="sceneLocation">SMITH FAMILY HOME</span>
+            </div>
+            <span class="date-pill" id="datePill"></span>
+          </div>
+          <div class="scene-caption">
+            <span class="eyebrow" id="sceneEyebrow">MORNING · 7:18 AM</span>
+            <h1 id="sceneTitle">A new day<br>at the table.</h1>
+          </div>
+          <div class="portrait-wrap" id="portraitWrap" aria-live="polite"></div>
+          <div class="speaker-card" id="speakerCard">
+            <div class="speaker-avatar" id="speakerAvatar"></div>
+            <div class="speaker-copy">
+              <strong id="speakerName">Mrs. Smith</strong>
+              <span id="speakerMood">Warm and patient</span>
+            </div>
+            <button class="replay-button" id="replayButton" type="button" aria-label="重听上一句话" title="重听">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5A7.5 7.5 0 1 1 5 15"/><path d="M4 5.5v5h5"/></svg>
+            </button>
+          </div>
+          <div class="subtitle-popover" id="subtitlePopover" hidden>
+            <button class="popover-close" id="closeSubtitle" type="button" aria-label="关闭字幕">×</button>
+            <span class="popover-label">A LITTLE HELP</span>
+            <p class="subtitle-english" id="subtitleEnglish"></p>
+            <p class="subtitle-chinese" id="subtitleChinese"></p>
+          </div>
+          <button class="peek-button" id="peekButton" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span>偷看字幕</span>
+          </button>
+          <div class="scene-footer">
+            <span class="scene-counter"><span id="sceneNumber">01</span> <i></i> 04</span>
+            <span class="scene-hint" id="sceneHint">Listen first. No rush.</span>
+          </div>
+        </div>
+
+        <aside class="practice-panel">
+          <div class="practice-heading">
+            <div>
+              <span class="eyebrow">YOUR LITTLE MOMENT</span>
+              <h2>Be here,<br><em>be yourself.</em></h2>
+            </div>
+            <span class="streak-badge" title="今天的练习"><span>✦</span> DAY ONE</span>
+          </div>
+          <p class="practice-intro" id="practiceIntro">A slow morning, a warm kitchen, and a family getting to know you.</p>
+
+          <div class="scene-picker" role="group" aria-label="选择练习场景">
+            <button class="scene-choice is-active" data-scene="breakfast" type="button">
+              <span class="choice-icon icon-sunrise" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 3v3m-8 1 2 2m14-2-2 2M2 12h3m14 0h3"/></svg></span>
+              <span><strong>早餐时间</strong><small>7:18 AM</small></span>
+              <span class="choice-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="scene-choice" data-scene="store" type="button">
+              <span class="choice-icon icon-store" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16v12H4zM3 9l2-6h14l2 6M3 9a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0M9 21v-7h6v7"/></svg></span>
+              <span><strong>街角便利店</strong><small>7:42 AM</small></span>
+              <span class="choice-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="scene-choice" data-scene="school" type="button">
+              <span class="choice-icon icon-school" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+              <span><strong>高中走廊</strong><small>10:16 AM</small></span>
+              <span class="choice-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="scene-choice" data-scene="living" type="button">
+              <span class="choice-icon icon-living" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v2M3 13h18v7H3zM6 20v2m12-2v2M4 13V9m16 4V9"/></svg></span>
+              <span><strong>放学后客厅</strong><small>4:35 PM</small></span>
+              <span class="choice-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <div class="practice-bottom">
+            <div class="practice-status" id="practiceStatus" aria-live="polite">
+              <span class="status-orbit" aria-hidden="true"><span></span></span>
+              <div><strong id="statusTitle">准备好就开始</strong><small id="statusDetail">角色会先聊几句，然后邀请你加入。</small></div>
+            </div>
+            <button class="mic-button" id="micButton" type="button" aria-label="按住说话" disabled>
+              <span class="mic-halo" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+            </button>
+            <span class="mic-caption" id="micCaption">先听听他们怎么说</span>
+            <button class="start-button" id="startButton" type="button">
+              <span>开始今天的练习</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button class="text-fallback" id="offlineButton" type="button" hidden>DeepSeek 暂不可用？先体验本地示例</button>
+            <button class="text-fallback" id="retryButton" type="button" hidden>重试上一条 AI 对话</button>
+            <button class="text-fallback" id="textFallback" type="button" hidden>语音识别不可用？试试文字输入</button>
+          </div>
+          <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>此网页不保存录音；识别文字会发给 DeepSeek，语音识别服务也可能处理音频</span></div>
+        </aside>
+      </section>
+
+      <footer class="bottom-bar">
+        <span>MADE FOR YOUR FIRST DAYS FAR FROM HOME</span>
+        <span class="footer-right"><span class="footer-dot"></span> A GENTLE PLACE TO PRACTICE</span>
+      </footer>
+    </main>
+
+    <dialog class="text-dialog" id="textDialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="关闭">×</button></form>
+      <span class="eyebrow">YOUR WORDS, YOUR WAY</span>
+      <h2>想说什么？</h2>
+      <p>这是语音暂不可用时的备用方式。你可以输入英文，或夹杂中文试试。</p>
+      <form id="textForm" class="text-form">
+        <input id="textInput" autocomplete="off" placeholder="Type or mix in 中文…" aria-label="输入你的回答">
+        <button type="submit" aria-label="发送"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
